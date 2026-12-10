@@ -333,10 +333,5 @@ EMAIL_USE_SSL=True
 - `EMAIL_USE_TLS` (по умолчанию `False`)
 - `EMAIL_USE_SSL` (по умолчанию `True`)
 
-## Известные ограничения
-
-1. **Имя модуля.** `settings.py` использует `blogProject.wsgi` / `blogProject.asgi`. Если каталог проекта переименован, поправьте пути в `gunicorn.service` и `daphne.service`.
-2. **Версия Django.** В `requirements.txt` указан `django==6.1.3`, но `settings.py` написан под Django 4.2 (использовались настройки, удалённые в 5.0). Зафиксируйте рабочую версию в `requirements.txt`.
-3. **`requirements.txt` содержит dev-инструменты** (`pip-cleanup`, `pipreqs`, `ipython`, `jupyter-*`). Для продакшена соберите отдельный файл только с рантайм-зависимостями.
-4. **SQLite** — база по умолчанию. При росте нагрузки рассмотрите PostgreSQL.
-5. **`DEBUG=True`** в `settings.py` по умолчанию. На продакшене выставляйте `DEBUG=False` через `.env`.
+внимание
+**`DEBUG=True`** в `settings.py` по умолчанию. На продакшене выставляйте `DEBUG=False` через `.env`.
