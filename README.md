@@ -1,6 +1,6 @@
 # fonarik — настраиваемый блог
 
-Блог-платформа на Django + React, которую пользователь может настроить под себя: название сайта, логотип и список тегов задаются в админ-панели Django, интерфейс собирается через webpack.
+Блог-платформа на Django + React, которую пользователь может настроить как ему надо, интерфейс собирается через webpack.
 
 ## Технологический стек
 
@@ -10,14 +10,11 @@
 - Django Channels + Daphne + channels-redis (WebSocket)
 - Redis (channel layer + кэш через django-redis)
 - Pillow, django-cleanup, django-cors-headers
-- python-dotenv
 - Gunicorn (WSGI) + Daphne (ASGI)
-- SQLite
 
 **Frontend**
 - React 18, Redux, Zustand, React Query, React Router
 - Formik + Yup, axios
-- CKEditor 4, react-dropzone, browser-image-compression
 - Webpack 5 + Babel, Sass
 
 **Инфраструктура**
@@ -216,6 +213,7 @@ sudo systemctl status daphne
 ```
 
 ### Nginx
+сначала задать простейшие настройки без ssl.
 
 `/etc/nginx/sites-available/default`:
 
